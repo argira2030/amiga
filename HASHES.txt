@@ -1,0 +1,4 @@
+Huellas SHA-384 (para el atributo integrity). Si el archivo cambia un solo byte, la huella deja de coincidir.
+argira-coop-1.4.js   sha384-iT9Hn6rE9jgDyfBEZg1yhk6GFP1J3Q5FBNdZKtEXmc8tBIwxBfTEd5Yct2BymRWo
+argira-coop-0.1.css  sha384-NevnJsJqUxwxosTSSOzSSR0Vyg0fqobPXjAEDnv8Wc7FZbe7f2r37W2OxhosfFqg
+Comprobar:  openssl dgst -sha384 -binary ARCHIVO | openssl base64 -A

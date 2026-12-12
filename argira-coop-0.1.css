@@ -1,0 +1,51 @@
+/*! argira-coop.css v0.1 · Estilos de arranque OPCIONALES para webs cooperantes de Argira.
+ * Van junto a argira-coop.js y <meta name="perfil-soporta" content="tg,ca,gr">. Cubren SOLO estos tres ajustes:
+ *   tg texto grande · ca alto contraste · gr botones grandes
+ * Se activan con las clases que argira-coop.js pone en <html>: argira-necesita-tg / -ca / -gr. Sin perfil, no hacen nada.
+ * Sin red, sin JavaScript, sin imágenes. No certifica WCAG ni ninguna norma: da un punto de partida que la web puede ajustar.
+ *
+ * CÓMO LO AJUSTA LA WEB
+ *  1. Variables (en :root o en html): --argira-tg (escala del texto, 1.25) · --argira-gr-alto (48px)
+ *       --argira-ca-fondo (#000) · --argira-ca-texto (#fff) · --argira-ca-enlace (#8fd0ff) · --argira-ca-visitado (#d9b3ff) · --argira-ca-foco (#ff0)
+ *  2. data-argira-propio: un bloque con este atributo (y todo lo que contiene) queda FUERA del alto contraste automático.
+ *     Úsalo en gráficos, mapas o diseños que ya trates tú, y escribe tus propias reglas para html.argira-necesita-ca.
+ *  3. data-argira-icono: iconos o logos puestos como imagen de fondo CSS: conservan la imagen y reciben una placa clara.
+ *  4. Si algo no te sirve, no cargues este archivo y escribe el tuyo; solo declara en perfil-soporta lo que implementes.
+ * LÍMITES: el texto grande usa «zoom» (Chrome, Edge, Safari y Firefox 126 o posterior); si tu web usa rem, puedes sustituirlo por
+ *  html{font-size:125%}. El alto contraste quita los degradados y las imágenes de fondo (salvo data-argira-icono y data-argira-propio). */
+
+/* ---- tg · texto grande ---- */
+html.argira-necesita-tg { zoom: var(--argira-tg, 1.25); }
+
+/* ---- ca · alto contraste ---- */
+html.argira-necesita-ca,
+html.argira-necesita-ca body {
+  background: var(--argira-ca-fondo, #000) !important;
+  color: var(--argira-ca-texto, #fff) !important;
+}
+html.argira-necesita-ca *:not(img, video, canvas, picture, iframe, svg, svg *, [data-argira-icono], [data-argira-propio], [data-argira-propio] *) {
+  background-color: var(--argira-ca-fondo, #000) !important;
+  background-image: none !important;
+  color: var(--argira-ca-texto, #fff) !important;
+  border-color: var(--argira-ca-texto, #fff) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.argira-necesita-ca a:not([data-argira-propio] *),
+html.argira-necesita-ca a:not([data-argira-propio] *) * { color: var(--argira-ca-enlace, #8fd0ff) !important; text-decoration: underline !important; }
+html.argira-necesita-ca a:visited:not([data-argira-propio] *),
+html.argira-necesita-ca a:visited:not([data-argira-propio] *) * { color: var(--argira-ca-visitado, #d9b3ff) !important; }
+html.argira-necesita-ca :is(button, input, select, textarea):not([data-argira-propio] *) { border: 2px solid var(--argira-ca-texto, #fff) !important; }
+html.argira-necesita-ca :focus-visible { outline: 3px solid var(--argira-ca-foco, #ff0) !important; outline-offset: 2px !important; }
+/* iconos: placa clara detrás para que un icono oscuro no desaparezca sobre el negro */
+html.argira-necesita-ca svg:not([data-argira-propio], [data-argira-propio] *),
+html.argira-necesita-ca [data-argira-icono] { background-color: #fff !important; border-radius: 4px !important; color: #111 !important; }
+html.argira-necesita-ca svg:not([data-argira-propio], [data-argira-propio] *) * { color: #111 !important; }
+
+/* ---- gr · botones grandes ---- */
+html.argira-necesita-gr :is(button, input:not([type=hidden], [type=checkbox], [type=radio]), select, textarea, summary, [role=button], [role=tab], [role=menuitem]):not([data-argira-propio] *) {
+  min-height: var(--argira-gr-alto, 48px) !important; min-width: 48px !important;
+  font-size: max(1em, 16px) !important; box-sizing: border-box !important; padding-block: .35em !important;
+}
+html.argira-necesita-gr input:is([type=checkbox], [type=radio]) { width: 28px !important; height: 28px !important; margin: 10px !important; }
+html.argira-necesita-gr :is(nav > a, li > a:only-child) { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
