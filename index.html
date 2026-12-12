@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haz tu web amiga de Argira · una página</title>
+<meta name="description" content="Cómo hacer que una web entienda el perfil de acceso de una persona: un meta, un script y un CSS opcional.">
+<meta name="perfil-soporta" content="tg,ca,gr">
+<link rel="stylesheet" href="argira-coop-0.1.css" integrity="sha384-NevnJsJqUxwxosTSSOzSSR0Vyg0fqobPXjAEDnv8Wc7FZbe7f2r37W2OxhosfFqg">
+<script src="argira-coop-1.4.js" integrity="sha384-iT9Hn6rE9jgDyfBEZg1yhk6GFP1J3Q5FBNdZKtEXmc8tBIwxBfTEd5Yct2BymRWo" defer></script>
+<style>
+:root{--f:#fff;--t:#1b1f24;--s:#f2f4f7;--l:#0b57d0;--b:#c9d1da;--cod:#101418;--cot:#e8edf2}
+@media (prefers-color-scheme:dark){:root{--f:#14181d;--t:#e8edf2;--s:#1d232a;--l:#8ab4f8;--b:#3a444f;--cod:#0b0e11;--cot:#e8edf2}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--f);color:var(--t);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.salto{position:absolute;left:-999px}.salto:focus{left:.5rem;top:.5rem;background:var(--s);padding:.5rem;z-index:9}
+main{max-width:44rem;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.6rem;line-height:1.25;margin:1rem 0 .5rem}h2{font-size:1.2rem;margin:2rem 0 .4rem}
+a{color:var(--l)}pre{background:var(--cod);color:var(--cot);padding:.8rem;border-radius:.5rem;overflow-x:auto;font-size:.85rem;line-height:1.45;tab-size:2}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em}p code,li code,td code{background:var(--s);padding:.05rem .3rem;border-radius:.25rem}
+.aviso{background:var(--s);border-left:4px solid var(--l);padding:.6rem .8rem;border-radius:.3rem}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--b);padding:.35rem .5rem;text-align:left;vertical-align:top}
+label{display:block;font-weight:600;margin:.6rem 0 .2rem}input[type=text]{width:100%;padding:.5rem;font-size:1rem;border:1px solid var(--b);border-radius:.4rem;background:var(--f);color:var(--t)}
+button{min-height:44px;padding:.5rem .9rem;font-size:1rem;border-radius:.4rem;border:1px solid var(--l);background:var(--l);color:var(--f);margin:.5rem .4rem 0 0;cursor:pointer}button.sec{background:transparent;color:var(--l)}
+#res{min-height:1.6em;margin-top:.5rem}
+</style></head><body>
+<a class="salto" href="#c">Saltar al contenido</a>
+<main id="c">
+<h1>Haz tu web amiga de Argira</h1>
+<p>Una web «amiga» entiende los ajustes de acceso que una persona ya tiene (texto grande, alto contraste, botones grandes…) y se adapta sola, sin que la persona tenga que buscar el menú de cada sitio. Son <strong>tres piezas</strong>. Todo ocurre en el navegador de la persona: la librería no hace peticiones de red ni envía nada.</p>
+<h2 id="pruebalo">Pruébalo ahora</h2>
+<p>Esta página es amiga: pega aquí tu código o sube tu archivo y verás cómo cambia. Consíguelos en <a href="https://argira.eus/ideakey/">IDEAKEY</a> («Compartir o cargar perfil») o en <a href="https://argira.eus/tramites/">Trámites</a> («Copiar mi código»).</p>
+<label for="cod">Código, por ejemplo IK2-bv-0-110000</label>
+<input id="cod" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+<button type="button" id="usa">Usar este código</button>
+<button type="button" class="sec" id="arch">Subir archivo JSON</button>
+<input id="fich" type="file" accept=".json,application/json" hidden>
+<button type="button" class="sec" id="quita">Olvidar el perfil</button>
+<p id="res" role="status" aria-live="polite"></p>
+
+<p class="aviso">Esto no certifica WCAG ni ninguna norma de accesibilidad. Es un punto de partida: declaras lo que tu web hace y, con el comprobador, miras si de verdad cambia algo.</p>
+
+<h2>1. Di qué sabe hacer tu web</h2>
+<pre><code>&lt;meta name="perfil-soporta" content="tg,ca,gr"&gt;</code></pre>
+<p>Declara <strong>solo lo que implementas</strong>. La librería usa esta lista para saber qué le falta a tu página (<code>Argira.falta()</code>) y avisar con honestidad.</p>
+
+<h2>2. Incluye la librería</h2>
+<pre><code>&lt;script src="argira-coop-1.4.js"
+  integrity="sha384-iT9Hn6rE9jgDyfBEZg1yhk6GFP1J3Q5FBNdZKtEXmc8tBIwxBfTEd5Yct2BymRWo"
+  defer&gt;&lt;/script&gt;</code></pre>
+<p>Un archivo, unos 10 KB, sin dependencias. Copia el archivo a tu propio sitio en lugar de enlazarlo en directo: así una modificación nuestra nunca te cambia la web sin que lo sepas. El atributo <code>integrity</code> comprueba que el archivo es exactamente el publicado; si alguien lo altera, el navegador no lo ejecuta. Si lo sirves desde otro dominio, añade <code>crossorigin="anonymous"</code>.</p>
+
+<h2>3. CSS de arranque (opcional)</h2>
+<pre><code>&lt;link rel="stylesheet" href="argira-coop-0.1.css"
+  integrity="sha384-NevnJsJqUxwxosTSSOzSSR0Vyg0fqobPXjAEDnv8Wc7FZbe7f2r37W2OxhosfFqg"&gt;</code></pre>
+<p>Cubre <strong>solo</strong> texto grande (<code>tg</code>), alto contraste (<code>ca</code>) y botones grandes (<code>gr</code>), mediante las clases <code>argira-necesita-tg</code>, <code>-ca</code> y <code>-gr</code> que la librería pone en <code>&lt;html&gt;</code>. Sin perfil no hace nada. Si prefieres, escribe tus propias reglas para esas clases y no cargues este archivo.</p>
+<p>Cómo ajustarlo:</p>
+<ul>
+<li>Variables en <code>:root</code>: <code>--argira-tg</code> (1.25), <code>--argira-gr-alto</code> (48px), <code>--argira-ca-fondo</code>, <code>--argira-ca-texto</code>, <code>--argira-ca-enlace</code>, <code>--argira-ca-foco</code>.</li>
+<li><code>data-argira-propio</code> en un bloque (gráficos, mapas) lo deja fuera del alto contraste automático; escribe tus reglas para <code>html.argira-necesita-ca</code>.</li>
+<li><code>data-argira-icono</code> en un logo o icono puesto como imagen de fondo: conserva la imagen y recibe una placa clara.</li>
+</ul>
+
+<h2>Qué significan las claves</h2>
+<div class="tabla"><table><caption class="salto">Claves del perfil</caption><thead><tr><th>Clave</th><th>Significa</th><th>Lo cubre el CSS</th></tr></thead><tbody>
+<tr><td><code>tg</code></td><td>texto grande</td><td>sí</td></tr>
+<tr><td><code>ca</code></td><td>alto contraste</td><td>sí</td></tr>
+<tr><td><code>gr</code></td><td>botones grandes</td><td>sí</td></tr>
+<tr><td><code>pas</code></td><td>un paso por pantalla</td><td>no, lo haces tú</td></tr>
+<tr><td><code>bar</code></td><td>barrido con un pulsador</td><td>no</td></tr>
+<tr><td><code>mir</code></td><td>control con la mirada</td><td>no</td></tr>
+<tr><td><code>fz</code></td><td>fuente fácil de leer</td><td>no</td></tr>
+<tr><td><code>mano-i</code></td><td>mano izquierda</td><td>no</td></tr>
+<tr><td><code>vz</code></td><td>voz</td><td>no</td></tr>
+</tbody></table></div>
+<p>El modo oscuro (<code>osc</code>) viaja en el código, pero la librería no lo aplica.</p>
+
+<h2>Cómo le llega el perfil a la persona</h2>
+<ul>
+<li><strong>Extensión de Argira</strong> (Chrome de ordenador): el perfil llega solo, y la persona permite o no cada web. Se aplica pero no se guarda en tu sitio.</li>
+<li><strong>Pegando un código</strong> (<code>IK2-…</code> o <code>IK3-…</code>) o <strong>cargando el archivo</strong> JSON: funciona en cualquier navegador, también en el móvil. La librería no trae botones; tu web pone la caja. Se guarda en el almacenamiento local de ese navegador (<code>argira-perfil@&lt;primer tramo de la ruta&gt;</code>), y <code>Argira.borrar()</code> lo olvida.</li>
+</ul>
+<pre><code>const r = Argira.importar(texto);   // código suelto o texto JSON
+// r = { ok:true, perfil, falta:[…] }  |  { ok:false, error }
+// errores: vacio · demasiado-grande · codigo · no-json · formato
+document.addEventListener('argira:perfil', e =&gt; {
+  // e.detail = { perfil, falta, origen }  (origen: 'local' | 'extension')
+});</code></pre>
+
+<h2>Comprobar que funciona</h2>
+<p>El comprobador de Argira abre tu página, le envía un perfil como lo haría la extensión y mide si lo que declaras cambia algo: tamaño del texto, contraste, altura de los controles y desbordamiento. Si declaras algo que no cambia nada, falla. Sigue sin certificar ninguna norma.</p>
+
+<h2>Privacidad</h2>
+<ul>
+<li>El perfil de acceso es un dato sensible: puede sugerir una discapacidad. No lo envíes a tu servidor, no lo metas en analítica y no lo relaciones con la identidad de la persona.</li>
+<li>La librería no pide ni guarda nombres. Solo viaja el código.</li>
+</ul>
+
+<h2>Límites que conviene saber</h2>
+<ul>
+<li>El texto grande usa <code>zoom</code> (Chrome, Edge, Safari y Firefox 126 o posterior). Si tu web usa <code>rem</code>, puedes sustituirlo por <code>html{font-size:125%}</code>.</li>
+<li>El alto contraste quita degradados e imágenes de fondo, salvo en <code>data-argira-icono</code> y <code>data-argira-propio</code>. No cambia los estilos propios de <code>::before</code> y <code>::after</code>.</li>
+<li>Los enlaces sueltos no se agrandan con «botones grandes»; solo los controles y los enlaces de menús.</li>
+<li>El CSS usa selectores modernos dentro de <code>:not()</code>: en un navegador antiguo la regla puede no aplicarse.</li>
+<li>Se ha probado en Chromium simulado con una web de ejemplo, no en navegadores ni móviles reales ni con clientes reales.</li>
+</ul>
+</main>
+<script>
+(function(){
+var res=document.getElementById('res'),cod=document.getElementById('cod'),fich=document.getElementById('fich');
+var M={vacio:'Pega primero un código.','demasiado-grande':'Eso es demasiado largo para ser un perfil.',codigo:'No reconozco ese código. Tiene que empezar por IK2- o IK3-.','no-json':'Ese texto no es un perfil válido.',formato:'Ese archivo no es un perfil de Argira válido.'};
+function mostrar(r,que){
+  if(!r.ok){res.textContent=M[r.error]||'No se ha podido leer ese perfil.';return}
+  res.textContent='Perfil aplicado.'+(r.falta&&r.falta.length?' Esta página no traduce: '+r.falta.join(', ')+'.':'')}
+document.getElementById('usa').onclick=function(){
+  if(!window.Argira){res.textContent='La librería no se ha cargado.';return}
+  mostrar(Argira.importar(cod.value))};
+cod.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('usa').click()});
+document.getElementById('arch').onclick=function(){fich.click()};
+fich.onchange=function(){
+  var f=fich.files&&fich.files[0];fich.value='';if(!f)return;
+  if(!window.Argira){res.textContent='La librería no se ha cargado.';return}
+  Argira.importarArchivo(f).then(mostrar,function(){res.textContent='No se ha podido leer el archivo.'})};
+document.getElementById('quita').onclick=function(){if(window.Argira)Argira.borrar();res.textContent='Perfil olvidado.'};
+})();
+</script>
+</body></html>
